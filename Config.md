@@ -1,4 +1,4 @@
-[rpc config](#rpc_config)，rpc相关功能配置
+[rpc config](Config#rpc_config)，rpc相关功能配置
 
 
 #rpc_config
