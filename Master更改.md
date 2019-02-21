@@ -1,0 +1,1 @@
+原有Master机制，在服务器进程较多（example: > 200）,master管理数据量增加太多
