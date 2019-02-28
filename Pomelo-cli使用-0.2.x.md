@@ -8,6 +8,23 @@ pomelo-cli 提供了一个交互式命令行，开发者可以使用这个工具
 ```
 npm install -g @sex-pomelo/sex-pomelo-cli
 ```
+### 命令
+* help,show help
+* [use](#use)
+* [stop](#stop)
+* [kill](#kill)
+* [quit](#quit)
+* [exec](#exec)
+* [get](#get)
+* [set](#set)
+* [show](#enable)
+* [enable](#use)
+* [disable](#disable)
+* [dump](#dump)
+* [addCron](#addCron)
+* [removeCron](#removeCron)
+* [blacklist](#blacklist)
+* [run](#run)
 
 ### 登录
 使用命令  
@@ -214,3 +231,24 @@ example: dump memory /home/xxx/test --force
 找到**profile**标签，右键选择**Load profile...**  
 选择dump文件，点击**open**。dump 文件就会被载入，你就可以进行分析  
 关于dump的更多信息，你可以访问[ndump](https://github.com/piaohai/ndump)  
+
+#### addCron
+添加定时任务，定时任务详细描述参见（ [[定时任务Cron|定时任务Cron]] ）
+* addCron id=1 serverId=gate-1 'time=0 * * * * *' action=gateCron.sendMoney
+* addCron id=1 serverType=gate 'time=0 * * * * *' action=gateCron.sendMoney
+
+#### removeCron
+删除定时任务
+* removeCron id=1 serverId=gate-1
+* removeCron id=1 serverType=gate
+
+#### run
+执行服务端的脚本
+* run app.get("sessionService").getSessionsCount()
+* run app.isMaster()
+
+#### blacklist
+添加黑名单到前端服务器
+* blacklist 192.168.10.120 192.168.18.60
+* blacklist(([01]?d?d|2[0-4]d|25[0-5]).){3}([01]?d?d|2[0-4]d|25[0-5])
+
