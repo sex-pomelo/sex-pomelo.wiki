@@ -1,5 +1,5 @@
 * **ver 0.1.x for sex-pomelo < 2.2.x**
-* **ver 0.2.x for sex-pomelo < 2.3.x**
+* **ver 0.2.x for sex-pomelo >= 2.3.x**
 
 ##pomelo-cli 交互式命令行
 pomelo-cli 提供了一个交互式命令行，开发者可以使用这个工具对使用[pomelo](https://github.com/NetEase/pomelo)框架开发的应用和服务进行运维  
