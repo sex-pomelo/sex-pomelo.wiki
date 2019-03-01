@@ -25,6 +25,7 @@
 #### 普通模式
 ``` javascript
 {
+  "development":{
    monitor : "redismonitor",
    redisNodes:{
      nodes:[{host: "192.168.2.5",port: 6479}],
@@ -34,11 +35,15 @@
    maxServerInfoBatch: 1000,
    keyPre:"sexp",
    memInfo:true
+ },
+ "production":{
+ }
 }
 ```
 #### 高可用模式
 ``` javascript
 {
+ "development":{
    monitor : "redismonitor",
    redisNodes:{
      nodes:[{host: "192.168.2.163",port: 26379},{host: "192.168.2.163",port: 26380},{host: "192.168.2.163",port: 26381}]
@@ -49,5 +54,8 @@
    maxServerInfoBatch: 1000,
    keyPre:"sexp",
    memInfo:false
+  },
+ "production":{
+ }
 }
 ```
