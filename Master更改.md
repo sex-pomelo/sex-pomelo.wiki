@@ -26,15 +26,15 @@
 ``` javascript
 {
   "development":{
-   monitor : "redismonitor",
-   redisNodes:{
-     nodes:[{host: "192.168.2.5",port: 6479}],
+   "monitor":"redismonitor",
+   "redisNodes":{
+     "nodes":[{"host": "127.0.0.1","port": 6479}],
    },
-   period: 5000,
-   expire: 20000,
-   maxServerInfoBatch: 1000,
-   keyPre:"sexp",
-   memInfo:true
+   "period":5000,
+   "expire":20000,
+   "maxServerInfoBatch": 1000,
+   "keyPre":"sexp",
+   "memInfo":true
  },
  "production":{
  }
@@ -44,16 +44,16 @@
 ``` javascript
 {
  "development":{
-   monitor : "redismonitor",
-   redisNodes:{
-     nodes:[{host: "192.168.2.163",port: 26379},{host: "192.168.2.163",port: 26380},{host: "192.168.2.163",port: 26381}]
-     name:"mymaster",
+   "monitor" : "redismonitor",
+   "redisNodes":{
+     "nodes":[{"host": "192.168.2.163","port": 26379},{"host": "192.168.2.163","port": 26380},{"host": "192.168.2.163","port": 26381}]
+     "name":"mymaster",
    },
-   period: 5000,
-   expire: 20000,
-   maxServerInfoBatch: 1000,
-   keyPre:"sexp",
-   memInfo:false
+   "period": 5000,
+   "expire": 20000,
+   "maxServerInfoBatch": 1000,
+   "keyPre":"sexp",
+   "memInfo":false
   },
  "production":{
  }
