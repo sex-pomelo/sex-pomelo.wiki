@@ -53,35 +53,28 @@ pomelo-cli ${pomelo-cli path}/lib/startup.json
 ``` json
 {
     "env": "ntest",
-    "mode": "redis",
-    "redis": {
-        "prefix":"abP",
-        "mode": "single",
-        "redisNodes":
-        {
-            "host": "127.0.0.1",
-            "port": 6479
-        },
-      "name": "mymaster",
-      "password": ""
-    }
+    "keyPre":"sexp",
+    "redisNodes": {
+        "nodes":[{"host": "127.0.0.1","port": 6379}],
+    },
+    "redisOpts":{},
+    "password": ""
 }
 ```
 #### redis 哨兵模式
 ```
 {
     "env": "ntest",
-    "mode": "redis",
-    "redis": {
-        "mode": "sentinel",
-        "redisNodes":
-	[{"host": "127.0.0.1","port": 26379},
-         {"host": "127.0.0.1","port": 26479}
-        ]
-        ,
-        "name": "mymaster",
-	"password": ""
-    }
+    "keyPre":"sexp",
+    "redisNodes": {
+        "nodes":[
+            {"host": "127.0.0.1","port": 26379},
+            {"host": "127.0.0.1","port": 26479}
+        ],
+      "name": "mymaster"
+    },
+    "redisOpts":{},
+    "password": ""
 }
 ```
 
