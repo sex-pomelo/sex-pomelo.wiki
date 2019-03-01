@@ -15,8 +15,10 @@
  * **redisNodes**, redis 节点配置;
    * **nodes** 节点数组，当数组长度为1时，redis使用普通模式；否则使用哨兵模式
    * **name** 哨兵模式时必须设置，
- * **period** 获取更新的服务器列表的周期，ms
- * **expire** 服务器存活判断时间,ms
+ * **period** 获取更新的服务器列表的周期，ms，缺省 5000 ms
+ * **expire** 服务器存活判断时间,ms，缺省 15000 ms
+ * **updateInfoPeriod**, 服务器信息更新时间，ms，缺省 60000 ms,
+ * **updateInfoExpire**, 服务器信息超期时间，ms，缺省 180000 ms,
  * **maxServerInfoBatch** 每次最多获取服务器数量
  * **keyPre** redis键前缀
  * **memInfo** 是否在服务器信息里加入内存信息
@@ -32,6 +34,8 @@
    },
    "period":5000,
    "expire":20000,
+   "updateInfoPeriod":60000,
+   "updateInfoExpire":180000,
    "maxServerInfoBatch": 1000,
    "keyPre":"sexp",
    "memInfo":true
@@ -51,6 +55,8 @@
    },
    "period": 5000,
    "expire": 20000,
+   "updateInfoPeriod":60000,
+   "updateInfoExpire":180000,
    "maxServerInfoBatch": 1000,
    "keyPre":"sexp",
    "memInfo":false
