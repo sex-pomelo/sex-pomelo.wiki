@@ -55,7 +55,7 @@ pomelo-cli ${pomelo-cli path}/lib/startup.json
     "env": "ntest",
     "keyPre":"sexp",
     "redisNodes": {
-        "nodes":[{"host": "127.0.0.1","port": 6379}],
+        "nodes":[{"host": "127.0.0.1","port": 6379}]
     },
     "redisOpts":{},
     "password": ""
