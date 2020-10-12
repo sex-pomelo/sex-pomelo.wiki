@@ -6,8 +6,8 @@
  * [channel Config](Config#channelConfig)，channel相关功能配置
  * [server Config](Config#serverConfig)，server相关功能配置
  * [monitor Config](Config#monitorConfig)，monitor相关功能配置
- * [App Config](Config#config.js)，App helper class config
- * [Route Config](Config#route.json)，App route config
+ * [App Config](Config#appConfig)，App helper class config
+ * [Route Config](Config#routeConfig)，App route config
 
 # connectorConfig
  * **connector**, 使用那种传输协议
@@ -61,7 +61,7 @@ app.set('connectorConfig',
 }
 
 ```
-# config.js
+# appConfig
  * add from 2.2.26
 
   The app helper config file. If you use App helper as app entry point, you can through this file, load `plugin`,`configs`,`components`,`filters`,`route`.  [[Detail...|App helper Class]]
@@ -128,7 +128,7 @@ module.exports = appInfo => {
   };
 };
 ```
-# route.json
+# routeConfig
  * add from 2.2.26
 
 `route.json`
