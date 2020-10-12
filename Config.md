@@ -6,6 +6,8 @@
  * [channel Config](Config#channelConfig)，channel相关功能配置
  * [server Config](Config#serverConfig)，server相关功能配置
  * [monitor Config](Config#monitorConfig)，monitor相关功能配置
+ * [App Config](Config#config.js)，App helper class config
+ * [Route Config](Config#route.json)，App route config
 
 # connectorConfig
  * **connector**, 使用那种传输协议
@@ -59,4 +61,85 @@ app.set('connectorConfig',
 }
 
 ```
+# config.js
+ * add from 2.2.26
+
+  The app helper config file. If you use App helper as app entry point, you can through this file, load `plugin`,`configs`,`components`,`filters`,`route`.  [[Detail...|App helper class config]]
+
+``` config.js
+module.exports = appInfo => {
+  const config ={
+    name: 'chatofpomelo-websocket',
+    connectorConfig:{
+      connectors: 'hybridconnector',
+      // transports:{
+      //   "close timeout" :30,
+      //   "heartbeat interval" : 10,
+      //   "heartbeat timeout" : 30
+      // },
+      //heartbeat : 30,
+      //timeout   : 60,
+      //useDict: false,
+      disconnectOnTimeout: true
+    },
+    // plugins: [
+    //   {
+    //     package: '@sex-pomelo/pomelo-i18n',
+    //     name: 'i18n',
+    //     serverType: '!master',
+    //     cfg: {
+    //       i18n:{
+    //         path: 'app/locale',
+    //         locale: ['en-US','zh-CN'],
+    //         default: 'en-US'
+    //       }
+    //     }
+    //   }
+    // ],
+    // configs: [
+    //   {name: 'mssqlcfg', cfg:'mssql.json', serverType: '!master'},
+    //   {name: 'rediscfg', cfg:'redis.json', serverType: '!master'},
+    // ],
+    // components: [
+    // ],
+    filters:[
+      {
+        package: 'app/servers/chat/filter/abuseFilter',
+        serverType: 'chat',
+        argv: ['ssss']
+      },
+      {
+        package: 'timeout',
+        serverType: '!master',
+        argv: [3000,500]
+      }
+    ],
+    route:{
+      cfg: 'route.json',
+      serverType: 'connector',
+      checkInterval: 10000,
+      routeFunc: {
+        nor: 'app/util/routeUtil'
+      }
+    }
+  };
+  return { 
+    ... config
+  };
+};
+```
+# route.json
+ * add from 2.2.26
+
+`route.json`
+``` js
+{
+  "route":{
+    "nor": ["chat"]
+  },
+  "ignoreSer":"!chat"
+}
+```
+
+
 
