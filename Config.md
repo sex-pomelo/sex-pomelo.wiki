@@ -64,7 +64,7 @@ app.set('connectorConfig',
 # config.js
  * add from 2.2.26
 
-  The app helper config file. If you use App helper as app entry point, you can through this file, load `plugin`,`configs`,`components`,`filters`,`route`.  [[Detail...|App helper class config]]
+  The app helper config file. If you use App helper as app entry point, you can through this file, load `plugin`,`configs`,`components`,`filters`,`route`.  [[Detail...|App helper Class]]
 
 ``` config.js
 module.exports = appInfo => {
