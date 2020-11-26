@@ -102,7 +102,7 @@ example: kill
 #### exec
 
 具体操作请看 : 
-https://github.com/NetEase/pomelo/wiki/pomelo-cli-exec%E5%91%BD%E4%BB%A4%E4%BD%BF%E7%94%A8
+https://github.com/sex-pomelo/sex-pomelo/wiki/pomelo-cli-exec%E5%91%BD%E4%BB%A4%E4%BD%BF%E7%94%A8
 
 执行脚本文件  
 在这之前, 需要设置app ****master****服务器配置: 

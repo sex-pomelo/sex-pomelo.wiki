@@ -166,7 +166,7 @@ connectorConfig:{
 ```
 
 ## plugins
- Array for used [pomelo plugin](https://github.com/NetEase/pomelo/wiki/plugin).
+ Array for used [pomelo plugin](https://github.com/sex-pomelo/sex-pomelo/wiki/plugin).
 ``` js
 plugins: [
       {
@@ -196,7 +196,7 @@ configs: [
 ```
 
 ## components
-Array for used [pomelo component](https://github.com/NetEase/pomelo/wiki/Adding-a-component).
+Array for used [pomelo component](https://github.com/sex-pomelo/sex-pomelo/wiki/Adding-a-component).
 ``` js
 components: [
       {
@@ -217,7 +217,7 @@ components: [
 
 
 ## filters
-Array for used [pomelo filter](https://github.com/NetEase/pomelo/wiki/Adding-a-Filter).
+Array for used [pomelo filter](https://github.com/sex-pomelo/sex-pomelo/wiki/Adding-a-Filter).
 ``` js
 filters:[
       {
