@@ -3,7 +3,7 @@ Pomelo-cli is a monitoring and management client which provides an interactive c
 Installation
 =============
 ```
-npm install -g pomelo-cli
+npm install -g @sex-pomelo/sex-pomelo-cli
 ```
 
 Connecting and Registering to Master

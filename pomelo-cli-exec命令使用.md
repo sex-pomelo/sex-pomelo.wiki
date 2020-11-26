@@ -1,4 +1,4 @@
-**安装**： sudo npm install -g pomelo-cli
+**安装**： sudo npm install -g @sex-pomelo/sex-pomelo-cli
 
 master server 设置 : app.enable('systemMonitor'); //设置后 pomelo-cli 才可以使用
 

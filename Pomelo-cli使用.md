@@ -3,7 +3,7 @@ pomelo-cli 提供了一个交互式命令行，开发者可以使用这个工具
 
 ### 安装
 ```
-npm install -g pomelo-cli
+npm install -g @sex-pomelo/sex-pomelo-cli
 ```
 
 ### 登录
