@@ -19,7 +19,8 @@ Generally, when an application becomes stable, the routes it uses also do not be
 
 pomelo provides a dictionary-based compression on routes, Currently it only supports hybridconnector, and is unavailable to sioconnector. It works as follows:
 
-* For automatically generated routes, which are routing information at the server side with format "<ServerType>.<HandlerName>.<MethodName>", Dictionary component will scan them and then generate an unique dictionary entry that is an unsigned small integer for each route.
+* For automatically generated routes, which are routing information at the server side with format "<ServerType>.<HandlerName>.<MethodName>", ~~Dictionary component will scan them and then generate an unique dictionary entry that is an unsigned small integer for each route~~.
+  - **For security reasons, automatic scan routing information, will you miss all the methods. Changes in version 2.3.0, can only be set by manually route service**
 
 * For user-defined routes, which are routing information at client side with format "on<XXX>", Dictionary component will also generate an unique dictionry entry for every route if the route is list in a configuration file "config/dictionary.json". It requires developers to configure the file by filling the route list.
 
@@ -43,6 +44,7 @@ app.set('connectorConfig',
 
 The user-defined routing information at client side should be list in the configuration file "config/dictionary.json". Developers can fill the route strings into this file to make route compression enabled for that route. an example for dictionary.json is shown below:
 
+**ver < 2.3.0**
 ```javascript
 [
 "onDropItem",
@@ -55,6 +57,34 @@ The user-defined routing information at client side should be list in the config
 "onPathCheckout"
 ]
 ```
+
+**ver >= 2.3.0**
+``` javascript
+{
+    "route":{
+        "chat":[
+            "ChatHandler.send"
+        ],
+        "connector" :[
+            "entryHandler.enter"
+        ],
+        "gate" :[
+            "gateHandler.queryEntry"
+        ]
+    },
+    "notify": [
+        'onChat',
+        'onAdd',
+        'onLeave'
+    ]
+}
+
+```
+ * ```route```, Set the routing of each type of server needs to be compressed
+   - key，The types of services, support the same general route that matches if the connector and Gate, can be written as " "gate|connector"
+   - val，Routes to compact
+ * ```notify```,With the original client side routing
+
 **Note**: For user-defined routing message that is not list in the file dictionary.json, pomelo will still use the original route string without replacing it. Pomelo will check whether the route could be compressed based on the dictionary. If there is a corresponding dictionary entry for the route, then uses the dictionary entry, that is an integer, and if not, pomelo will use the original routing string. All thess is transparent to developers.
 
 Transmission Data Compression 

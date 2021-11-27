@@ -13,7 +13,8 @@ pomelo.request('chat.chatHandler.send',
 
 针对这种情况，pomelo提供了基于字典的路由信息压缩。
 
-* 对于服务端，pomelo会扫描所有的Handler信息
+* 对于服务端，~~pomelo会扫描所有的Handler信息~~
+  - **因为安全原因，自动扫描路由信息，会暴漏所有的方法。这里在2.3.0里做了更改，只能通过手动设置服务的路由**。
 * 对于客户端，用户需要在config/dictionary.json中声明所有客户端使用的路由。
 
 通过这两种方式，pomelo会拿到所有的客户端和服务端的路由信息，然后将每一个路由信息都映射为一个小整数，从1开始映射，累加。目前pomelo的路由信息压缩仅仅支持使用hybridconnector的方式，使用sioconnector的方式，暂不支持。在hybridconnector的实现中，如果使用了路由信息压缩，在客户端与服务器建立连接的握手过程中，服务器会将整个字典传给客户端，这样在以后的通信中，对于路由信息，将全部使用定义的小整数进行标记，大大地减少了额外信息开销。
@@ -27,8 +28,8 @@ chat中使用
 
 首先看看客户端有哪些路由信息，我们把它放到config/dictionary.json里:
 
+**版本<2.3.0**
 ```javascript
-
 // dictionary.json
 [
   'onChat',
@@ -37,6 +38,34 @@ chat中使用
 ]
 
 ```
+**版本 >= 2.3.0**
+``` javascript
+{
+    "route":{
+        "chat":[
+            "ChatHandler.send"
+        ],
+        "connector" :[
+            "entryHandler.enter"
+        ],
+        "gate" :[
+            "gateHandler.queryEntry"
+        ]
+    },
+    "notify": [
+        'onChat',
+        'onAdd',
+        'onLeave'
+    ]
+}
+
+```
+ * ```route```, 设置每类服务器需要压缩的路由
+   - key，服务类型，支持通用匹配 如果connector 和 gate 暴漏的路由一样，可以写成 "gate|connector"
+   - val，需要压缩的路由数组
+ * ```notify```,同原有通知路由
+
+
 
 然后我们在connector配置选项里面增加useDict设置为true。
 

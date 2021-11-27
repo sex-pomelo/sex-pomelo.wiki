@@ -13,7 +13,8 @@ The routing information indicates that the request should be handled by send met
 
 To address this situation, pomelo provides the dictionary-based route compression.
 
-* For the server side, pomelo scans all route information;
+* For the server side, ~~pomelo scans all route information~~;
+  - **For security reasons, automatic scan routing information, will you miss all the methods. Changes in version 2.3.0, can only be set by manually route service**
 * For the client side, the developer needs list the route in file config/dictionary.json.
 
 Then, pomelo would get all the routes of client side and server side and then maps each route to a small integer. Currently pomelo route compression only supports hydridconnector. In implementation of hydridconnector, if you enable route compression, then the client and server will synchronize the dictionary in handshake phase while establishing a connection, so that the small integer can be used to replace the route later, and it can reduce the transmission cost.
@@ -28,6 +29,7 @@ Now, we enable the route compression for our chat example. The sample code is sp
 
 First, extract all the route from client side and list it in config/dictionary.json:
 
+**ver < 2.3.0**
 ```javascript
 
 // dictionary.json
@@ -38,6 +40,33 @@ First, extract all the route from client side and list it in config/dictionary.j
 ]
 
 ```
+
+**ver >= 2.3.0**
+``` javascript
+{
+    "route":{
+        "chat":[
+            "ChatHandler.send"
+        ],
+        "connector" :[
+            "entryHandler.enter"
+        ],
+        "gate" :[
+            "gateHandler.queryEntry"
+        ]
+    },
+    "notify": [
+        'onChat',
+        'onAdd',
+        'onLeave'
+    ]
+}
+
+```
+ * ```route```, Set the routing of each type of server needs to be compressed
+   - key，The types of services, support the same general route that matches if the connector and Gate, can be written as " "gate|connector"
+   - val，Routes to compact
+ * ```notify```,With the original client side routing
 
 Then enable route compression by configuring connector options:
 
